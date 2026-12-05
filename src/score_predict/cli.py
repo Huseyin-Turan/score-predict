@@ -104,7 +104,15 @@ def cmd_teams(args):
     print(", ".join(sorted(set(last["home"]) | set(last["away"]))))
 
 
+def _force_utf8_output() -> None:
+    """Windows consoles/pipes default to cp1252, which cannot encode Turkish characters."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure") and (stream.encoding or "").lower().replace("-", "") != "utf8":
+            stream.reconfigure(encoding="utf-8")
+
+
 def main(argv=None):
+    _force_utf8_output()
     p = argparse.ArgumentParser(prog="score-predict", description="Dixon-Coles futbol tahmin modeli")
     sub = p.add_subparsers(dest="cmd", required=True)
 
