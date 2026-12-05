@@ -1,0 +1,19 @@
+
+Tüm dönem (düşük log loss / Brier / RPS daha iyi):
+                    maç  log_loss   brier     rps  accuracy
+dixon_coles        2366    0.9839  0.5856  0.2036    0.5296
+poisson (rho yok)  2366    0.9837  0.5855  0.2036    0.5296
+oran yöntemi       2366    1.0217  0.6051  0.2127    0.5173
+piyasa (oranlar)   2366    0.9670  0.5744  0.1981    0.5465
+
+Sezon bazında log loss:
+         dixon_coles  poisson (rho yok)  oran yöntemi  piyasa (oranlar)
+2020-21       1.0067             1.0048        1.0431            0.9964
+2021-22       0.9544             0.9544        0.9931            0.9360
+2022-23       0.9978             0.9969        1.0508            0.9658
+2023-24       0.9285             0.9290        0.9702            0.9093
+2024-25       0.9870             0.9871        1.0102            0.9706
+2025-26       1.0272             1.0286        1.0647            1.0185
+2026-27       0.9443             0.9390        0.9141            0.9756
+
+Maç bazında tahminler: results/backtest_E0.csv
